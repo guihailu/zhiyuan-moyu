@@ -62,6 +62,8 @@ a{color:var(--teal)}
 .seal{height:66px;width:auto;display:block;filter:drop-shadow(0 4px 14px rgba(5,20,30,.45))}
 /* ---- 顶栏：通栏 sticky，品牌左、印章＋主题钮右；主题三档：白天 / 夜晚 / 自动 ---- */
 .topbar-right{display:flex;align-items:center;gap:12px;flex-shrink:0;margin-left:auto}
+.topbar-right .theme-wrap{order:1}
+.topbar-right .seal{order:2}
 .theme-wrap{position:relative}
 .theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(18,42,58,.35);
   background:rgba(18,42,58,.05);color:var(--ink);border-radius:999px;padding:8px 14px;
