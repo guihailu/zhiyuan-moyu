@@ -18,6 +18,10 @@
   --hot-bg:linear-gradient(120deg,#eef6f2,#fdf6ea); --hot-border:#d5e5de;
   --toolbar-bg:rgba(253,248,241,.96); --search-bg:rgba(255,253,248,.94);
   --pal-hover:#f2f7f4; --ring:#ffffff;
+  --cert-bg:linear-gradient(135deg,#fff9ec,#fbeed0);
+  --cert-badge-bg:linear-gradient(120deg,rgba(217,168,86,.28),rgba(255,250,238,.86));
+  --cert-border:#c98a3d; --cert-ink:#7a4d12;
+  --cert-shadow:rgba(176,123,46,.20); --cert-inset:rgba(255,255,255,.55);
 }
 /* ---- 昼夜双模式：同骨架，只换颜色与背景 ---- */
 [data-theme="dark"]{
@@ -33,6 +37,10 @@
   --hot-bg:linear-gradient(120deg,#0f2a33,#142e2a); --hot-border:#234657;
   --toolbar-bg:rgba(11,28,38,.96); --search-bg:rgba(16,42,56,.94);
   --pal-hover:#16384a; --ring:#0b1c26;
+  --cert-bg:linear-gradient(135deg,#17384a,#2b3525);
+  --cert-badge-bg:linear-gradient(120deg,rgba(217,168,86,.30),rgba(23,56,74,.74));
+  --cert-border:#d9a856; --cert-ink:#ffe1a1;
+  --cert-shadow:rgba(0,0,0,.30); --cert-inset:rgba(255,225,161,.10);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);
@@ -209,6 +217,33 @@ main{padding:28px 0 30px}
   border-radius:999px;background:var(--tag-bg);color:var(--tag-ink)}
 .card.pend{border-style:dashed;border-left-style:solid;opacity:.78;background:var(--surface-soft);cursor:pointer}
 .card.pend .tag{background:var(--pend-tag-bg);color:var(--pend-tag-ink)}
+/* ---- 师父师娘认证标准答案：仅 id 51 ---- */
+.card.certified{position:relative;background:var(--cert-bg);
+  border:1.5px solid var(--cert-border);border-left:6px solid var(--gold);
+  box-shadow:0 10px 26px var(--cert-shadow),inset 0 0 0 1px var(--cert-inset)}
+.card.certified:hover{border-color:var(--gold-l);
+  box-shadow:0 14px 30px var(--cert-shadow),inset 0 0 0 1px var(--cert-inset)}
+.cert-badge{display:inline-flex;align-items:center;gap:7px;max-width:100%;
+  margin:0 0 11px;padding:5px 11px 5px 6px;border:1px solid var(--cert-border);
+  border-radius:999px;background:var(--cert-badge-bg);color:var(--cert-ink);
+  font-size:12.5px;font-weight:800;line-height:1.25;letter-spacing:.04em}
+.cert-seal{display:inline-flex;align-items:center;justify-content:center;
+  width:21px;height:21px;flex:0 0 21px;border-radius:6px;
+  background:linear-gradient(145deg,#b85c38,#8f3d22);color:#fff8e8;
+  box-shadow:inset 0 0 0 1px rgba(255,248,232,.55)}
+.cert-seal svg{width:13px;height:13px;display:block}
+.card.certified .tag{border:1px solid var(--cert-border);
+  background:var(--cert-badge-bg);color:var(--cert-ink);font-weight:700}
+.cert-banner{display:flex;align-items:center;gap:12px;margin:14px 0 16px;
+  padding:13px 15px;border:1.5px solid var(--cert-border);
+  border-left:6px solid var(--gold);border-radius:14px;background:var(--cert-bg);
+  color:var(--cert-ink);box-shadow:0 8px 22px var(--cert-shadow),
+  inset 0 0 0 1px var(--cert-inset)}
+.cert-banner .cert-seal{width:34px;height:34px;flex-basis:34px;border-radius:9px}
+.cert-banner .cert-seal svg{width:20px;height:20px}
+.cert-banner b{display:block;font-size:16px;line-height:1.35;letter-spacing:.03em}
+.cert-banner span{display:block;margin-top:2px;font-size:13px;line-height:1.45;
+  color:var(--ink-soft)}
 .empty{margin:30px 0;text-align:center;color:var(--muted)}
 .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
 .empty button{margin-top:12px;border:1px solid var(--teal);background:var(--surface);
@@ -383,7 +418,7 @@ kbd.k{font:inherit;font-size:11px;border:1px solid rgba(255,255,255,.5);border-b
 [data-theme="dark"] .seal{filter:drop-shadow(0 4px 14px rgba(0,0,0,.55)) brightness(1.06)}
 /* 主题切换的色彩过渡：仅在不要求减动效时启用 */
 @media (prefers-reduced-motion: no-preference){
-  body,.path-card,.card,.hotcard,.step,.tile,.pwf-matrix,.pwf-cell,.dim,.cycle,.sheet-box,.palette,.toolbar,.chips button,.answer,.pwf-detail,.pwf-colh,.cycle .chain i,.card .tag,.ptag,.search input{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+  body,.path-card,.card,.hotcard,.step,.tile,.pwf-matrix,.pwf-cell,.dim,.cycle,.sheet-box,.palette,.toolbar,.chips button,.answer,.pwf-detail,.pwf-colh,.cycle .chain i,.card .tag,.cert-badge,.cert-banner,.ptag,.search input{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -554,9 +589,19 @@ function match(x){
     return expandTerm(w).some(v=>h.indexOf(v.toLowerCase())>=0);
   });
 }
+const CERT_LABEL = "师父师娘认证 · 标准答案";
+function isCertified(x){ return x.id===51 && x.pin===1; }
+function certSealHTML(){
+  return '<span class="cert-seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>';
+}
 function card(x){
-  const c=el("button","card rv-item");
+  const certified=isCertified(x);
+  const c=el("button","card rv-item"+(certified?" certified":""));
   c.style.setProperty("--gc",CAT_COLOR[x.cat]||"#b07b2e");
+  if(certified){
+    c.setAttribute("aria-label",x.q+"，"+CERT_LABEL);
+    c.appendChild(el("span","cert-badge",certSealHTML()+'<span>'+CERT_LABEL+'</span>'));
+  }
   c.appendChild(el("h3",null,esc(x.q)));
   c.appendChild(el("p",null,fmt(x.short)));
   c.appendChild(el("span","tag",esc(x.cat)));
@@ -703,6 +748,10 @@ function openDetail(x){
   d.appendChild(el("div","bar",""));
   d.appendChild(el("h2",null,esc(x.q)));
   d.appendChild(el("div","catline",esc(x.cat)+" · 第 "+x.id+" 条"));
+  if(isCertified(x)){
+    d.appendChild(el("div","cert-banner",
+      certSealHTML()+'<div><b>'+CERT_LABEL+'</b><span>这一条是确认过的标准口径。</span></div>'));
+  }
   const ans=el("div","answer");
   ans.appendChild(el("b",null,"一句话答案"));
   ans.appendChild(el("p",null,fmt(x.short)));
