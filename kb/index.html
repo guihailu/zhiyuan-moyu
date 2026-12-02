@@ -223,30 +223,23 @@ main{padding:28px 0 30px}
   box-shadow:0 10px 26px var(--cert-shadow),inset 0 0 0 1px var(--cert-inset)}
 .card.certified:hover{border-color:var(--gold-l);
   box-shadow:0 14px 30px var(--cert-shadow),inset 0 0 0 1px var(--cert-inset)}
-.cert-badge{display:inline-flex;align-items:center;gap:7px;max-width:100%;
-  margin:0 0 11px;padding:5px 11px 5px 6px;border:1px solid var(--cert-border);
+.cert-badge{display:inline-flex;align-items:center;gap:6px;max-width:100%;
+  margin:0 0 11px;padding:5px 11px 5px 9px;border:1px solid var(--cert-border);
   border-radius:999px;background:var(--cert-badge-bg);color:var(--cert-ink);
   font-size:12.5px;font-weight:800;line-height:1.25;letter-spacing:.04em}
-.cert-seal{display:inline-flex;align-items:center;justify-content:center;
-  width:21px;height:21px;flex:0 0 21px;border-radius:6px;
-  background:linear-gradient(145deg,#b85c38,#8f3d22);color:#fff8e8;
-  box-shadow:inset 0 0 0 1px rgba(255,248,232,.55)}
-.cert-seal svg{width:13px;height:13px;display:block}
 .cert-star{display:inline-flex;align-items:center;justify-content:center;
-  width:15px;height:15px;flex:0 0 15px;color:#d9a13b;
+  width:16px;height:16px;flex:0 0 16px;color:#d9a13b;
   filter:drop-shadow(0 1px 2px rgba(176,123,46,.45))}
-.cert-star svg{width:15px;height:15px;display:block}
+.cert-star svg{width:16px;height:16px;display:block}
 .card.certified .tag{border:1px solid var(--cert-border);
   background:var(--cert-badge-bg);color:var(--cert-ink);font-weight:700}
-.cert-banner{display:flex;align-items:center;gap:12px;margin:14px 0 16px;
+.cert-banner{display:flex;align-items:center;gap:10px;margin:14px 0 16px;
   padding:13px 15px;border:1.5px solid var(--cert-border);
   border-left:6px solid var(--gold);border-radius:14px;background:var(--cert-bg);
   color:var(--cert-ink);box-shadow:0 8px 22px var(--cert-shadow),
   inset 0 0 0 1px var(--cert-inset)}
-.cert-banner .cert-seal{width:34px;height:34px;flex-basis:34px;border-radius:9px}
-.cert-banner .cert-seal svg{width:20px;height:20px}
-.cert-banner .cert-star{width:21px;height:21px;flex-basis:21px;margin-left:-4px}
-.cert-banner .cert-star svg{width:21px;height:21px}
+.cert-banner .cert-star{width:26px;height:26px;flex-basis:26px}
+.cert-banner .cert-star svg{width:26px;height:26px}
 .cert-banner b{display:block;font-size:16px;line-height:1.35;letter-spacing:.03em}
 .cert-banner span{display:block;margin-top:2px;font-size:13px;line-height:1.45;
   color:var(--ink-soft)}
@@ -597,9 +590,6 @@ function match(x){
 }
 const CERT_LABEL = "师父师娘认证 · 标准答案";
 function isCertified(x){ return x.id===51 && x.pin===1; }
-function certSealHTML(){
-  return '<span class="cert-seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>';
-}
 function certStarHTML(){
   return '<span class="cert-star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="#b07b2e" stroke-width=".8" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.2 6.4L12 17.3l-5.9 3.1 1.2-6.4L2.6 9.4l6.5-.9z"/></svg></span>';
 }
@@ -609,7 +599,7 @@ function card(x){
   c.style.setProperty("--gc",CAT_COLOR[x.cat]||"#b07b2e");
   if(certified){
     c.setAttribute("aria-label",x.q+"，"+CERT_LABEL);
-    c.appendChild(el("span","cert-badge",certSealHTML()+certStarHTML()+'<span>'+CERT_LABEL+'</span>'));
+    c.appendChild(el("span","cert-badge",certStarHTML()+'<span>'+CERT_LABEL+'</span>'));
   }
   c.appendChild(el("h3",null,esc(x.q)));
   c.appendChild(el("p",null,fmt(x.short)));
@@ -759,7 +749,7 @@ function openDetail(x){
   d.appendChild(el("div","catline",esc(x.cat)+" · 第 "+x.id+" 条"));
   if(isCertified(x)){
     d.appendChild(el("div","cert-banner",
-      certSealHTML()+certStarHTML()+'<div><b>'+CERT_LABEL+'</b><span>这一条是确认过的标准口径。</span></div>'));
+      certStarHTML()+'<div><b>'+CERT_LABEL+'</b><span>这一条是确认过的标准口径。</span></div>'));
   }
   const ans=el("div","answer");
   ans.appendChild(el("b",null,"一句话答案"));
