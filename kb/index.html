@@ -675,9 +675,12 @@ function topicItems(){
   return DATA.filter(x=>x.topic===TOPIC_NAME)
     .sort((a,b)=>((b.pin||0)-(a.pin||0)));
 }
+function topicVisible(){
+  return (!q && !scene && cat==="全部") || (q && q.indexOf("仙符")>=0);
+}
 function renderTopic(){
   const box=$("topic"); if(!box) return;
-  const showTopic = (!q && !scene && cat==="全部") || (q && q.indexOf("仙符")>=0);
+  const showTopic = topicVisible();
   const items = topicItems();
   box.innerHTML="";
   if(!showTopic || !items.length){ box.style.display="none"; return; }
@@ -692,9 +695,10 @@ function renderTopic(){
   box.appendChild(g);
 }
 function renderList(){
-  const list=DATA.filter(match);
+  const showTopic=topicVisible();
+  const list=DATA.filter(match).filter(x=>!(showTopic && x.topic===TOPIC_NAME));
   const active=(q||cat!=="全部"||scene);
-  $("count").textContent="共 "+list.length+" 条"
+  $("count").textContent="共 "+(list.length+(showTopic?topicItems().length:0))+" 条"
     +(q?" · 搜索「"+q+"」":"")
     +(scene?" · 按情况「"+scene.t+"」":"")
     +(cat!=="全部"?" · 分类「"+cat+"」":"");
