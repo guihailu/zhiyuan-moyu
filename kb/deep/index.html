@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>问道·深入版 | 歸海知識庫</title>
+<style>
+:root{--paper:#fbf7f0;--ink:#2b2622;--muted:#7b6f63;--accent:#8a6a3f;--accent2:#6f5530;--line:#e8ddcd;--card:#fffdf8;--shadow:0 10px 30px rgba(80,60,30,.07);--deep:#122a24;--deep2:#1c3a31}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#fff8ea 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#f5ede2 0,transparent 55%),var(--paper);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;line-height:1.75}
+a{color:var(--accent2);text-decoration:none}
+.gate{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(900px 500px at 20% 0,#1c3a31 0,transparent 55%),linear-gradient(160deg,#0f241f,#122a24 45%,#1a2f28);color:#f7f1e6}
+.gate[hidden]{display:none}
+.gate-card{width:min(560px,100%);background:rgba(255,253,248,.97);color:var(--ink);border:1px solid #d9c9ae;border-radius:22px;padding:30px 28px;box-shadow:0 30px 90px rgba(0,0,0,.35)}
+.badge{display:inline-block;font-size:11px;letter-spacing:.16em;color:#8a6a3f;background:#f5ead8;border:1px solid #e4d2b6;padding:5px 10px;border-radius:999px;margin-bottom:14px}
+.gate-card h1{margin:0 0 8px;font-size:clamp(26px,4vw,36px);line-height:1.25}
+.gate-card .lede{color:var(--muted);font-size:15px;margin:0 0 20px}
+.gate-input{display:flex;gap:10px;flex-wrap:wrap}
+.gate-input input{flex:1;min-width:200px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;outline:none;background:#fff}
+.gate-input input:focus{border-color:var(--accent)}
+.gate-input button{border:0;background:var(--deep);color:#fff;padding:12px 20px;border-radius:999px;font:inherit;font-size:15px;cursor:pointer}
+.gate-input button:hover{background:var(--deep2)}
+.err{color:#b04a3a;font-size:13px;margin:8px 0 0;min-height:18px}
+.small{font-size:12px;color:#a99a88;margin:14px 0 0;line-height:1.6}
+.back{display:inline-block;margin-top:16px;font-size:13px;color:#8a6a3f}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;background:rgba(251,247,240,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:.06em;color:var(--ink)}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a,nav button{font:inherit;font-size:14px;border:1px solid transparent;background:transparent;color:var(--muted);padding:7px 12px;border-radius:999px;cursor:pointer}
+nav a:hover,nav button:hover{background:#f3eadc;color:var(--ink)}
+nav .active{background:#f3eadc;color:var(--ink);border-color:var(--line)}
+nav .internal{color:#8a6a3f;border-color:#e4d2b6;background:#f8efe0}
+main{max-width:1180px;margin:0 auto;padding:34px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent);margin:0 0 10px}
+h1{font-size:clamp(30px,4.2vw,44px);line-height:1.2;margin:0 0 12px;letter-spacing:.02em}
+.sub{color:var(--muted);margin:0 0 22px;font-size:16px}
+.search input{width:100%;padding:15px 18px;border:1px solid var(--line);border-radius:14px;font-size:17px;outline:none;background:#fff;box-shadow:var(--shadow);font-family:inherit}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(138,106,63,.14)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 26px}
+.chip{border:1px solid var(--line);background:#fffdf8;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow);cursor:pointer;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#d8c6ad;transform:translateY(-1px)}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.4}
+.card .cat{font-size:11px;letter-spacing:.12em;color:var(--accent);margin-bottom:6px}
+.card .summary{color:var(--muted);font-size:14px;margin:0}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--cat,#d8c6ad)}
+.card.c0{--cat:#b07b4f}.card.c1{--cat:#6f8f8a}.card.c2{--cat:#c49a4a}.card.c3{--cat:#8a6f9e}.card.c4{--cat:#6f8f6a}.card.c5{--cat:#a06a5a}
+.card .detail{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;gap:10px}
+.card.open{border-color:#d8c6ad;background:#fffcf6}
+.card.open .detail{display:grid}
+.card.open .summary{display:none}
+.pt{display:flex;gap:10px;align-items:flex-start}
+.pt .ico{flex:0 0 22px;height:22px;border-radius:50%;background:#f5ead8;color:#8a6a3f;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:1px}
+.pt .plabel{font-size:11px;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.pt p{margin:2px 0 0;font-size:14px;color:#4a4038}
+.alias{display:inline-block;margin:2px 6px 0 0;padding:2px 8px;border-radius:999px;background:#f5ead8;border:1px solid #e4d2b6;font-size:12px;color:#6f5530}
+.chip .n{font-size:11px;opacity:.55;margin-left:2px}
+.card .hint{font-size:11px;color:#a99a88;margin-top:8px}
+.card .hint::after{content:" ⌄"}
+.card.open .hint::after{content:" ⌃"}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+footer{max-width:1180px;margin:0 auto;padding:26px 20px 50px;color:#9c8f80;font-size:13px;border-top:1px solid var(--line)}
+footer a{color:var(--accent2)}
+@media(max-width:640px){.topbar{padding:12px 14px;align-items:flex-start;flex-direction:column}nav{width:100%}main{padding:24px 14px 50px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="badge">进阶 · 访问码</div>
+    <h1>问道·深入版</h1>
+    <p class="lede">55 词 · 六类 · 近几期问道 · 访问码仅作入口区分</p>
+    <div class="gate-input">
+      <input id="code" type="password" placeholder="访问码" autocomplete="off" aria-label="访问码">
+      <button id="enter" type="button">进入</button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <p class="small">访问码仅作入口区分，不是安全隔离；词条本身可按需对外展示。出处对照见内部 Lark 文档。</p>
+    <a class="back" href="https://zyxk.pages.dev/kb/">← 返回新人 50 问</a>
+  </div>
+</div>
+<div id="app" hidden>
+<header class="topbar">
+  <a class="brand" href="https://zyxk.pages.dev/kb/">歸海 <span>·</span> 知識庫</a>
+  <nav>
+    <a href="https://zyxk.pages.dev/kb/">新人 50 问</a>
+    <a class="active" href="#">深入版</a>
+    <span class="internal">进阶 · 访问码</span>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <p class="eyebrow">LEVEL 3 · 问道 · 深入版</p>
+    <h1>问道·深入版</h1>
+    <p class="sub">55 词 · 六类 · 近几期问道。定义＋原理/做法＋注意＋别称；进阶词条，可按需对外展示；出处对照见内部文档。</p>
+    <div class="search"><input id="q" placeholder="搜：空 / 色 / 有 / 无 / 阴阳三态 / 污染 / 轮回…" autocomplete="off" aria-label="搜索"></div>
+    <div class="chips" id="chips"></div>
+  </section>
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <p class="empty" id="empty" hidden>没有匹配的词，换个关键词试试。</p>
+</main>
+<footer>
+  <p>问道深版 v0.1 ｜ 55 词 ｜ 出处仅见内部对照，不对外列出处标识。</p>
+  <p>出处对照见内部文档（Lark 权限）。 · <a href="https://u78zyhf3gaz.jp.larksuite.com/docx/AYDGdc3f8ouHLmxbpOhjVt1xpUd" target="_blank" rel="noopener">内部出处对照（Lark 权限）</a> · <a href="https://zyxk.pages.dev/kb/">返回新人 50 问</a></p>
+</footer>
+</div>
+<script>
+const DATA = {
+ "cats": [
+  {
+   "name": "一、阴阳",
+   "items": [
+    {
+     "term": "阴阳三态",
+     "points": [
+      "阴阳关系有三种状态：对冲、平衡、和合。",
+      "对冲是最低水平的失衡，双方互相消耗；平衡是势均力敌的制衡；和合是\"冲气以为和\"，把看似不可能的双方合成\"都满意\"。",
+      "修行与处事不只求\"平衡\"，更高一层是\"和合\"；先看清自己处在哪一态。",
+      "别称：对冲、平衡、和合。"
+     ]
+    },
+    {
+     "term": "阴阳轮转",
+     "points": [
+      "时间点一到，阴阳状态自然切换；不增不减，只是换身份。",
+      "如昼夜、四季；不是谁消灭谁，而是位置与身份互换。",
+      "看懂轮转，不把当下的得势或失势当永久。",
+      "别称：轮转。"
+     ]
+    },
+    {
+     "term": "阴阳互转",
+     "points": [
+      "阴阳之间互相转化，但不是一刀切；上一个还没完，下一个已经进来。",
+      "你中有我、我中有你，是渐变而非瞬间切换；对应人间\"祸福相依\"的复杂过程。",
+      "别用非黑即白判断；看转化中的比例与趋势。",
+      "别称：互转。"
+     ]
+    },
+    {
+     "term": "阴阳转化",
+     "points": [
+      "高维空间的\"阴\"真正转成人间的\"阳\"；一定有损失，且不可逆。",
+      "法界能量转成物质、事情、思维、感受，每一层都有损耗；不是等量搬运。",
+      "想要多带，先接受损耗；不能既要法界全量、又要人间全得。",
+      "别称：转化。"
+     ]
+    },
+    {
+     "term": "阴转阳",
+     "points": [
+      "法界能量向人间释放、变成具体的人与事。",
+      "有五个出口：物质、能量、具体的事、思维、感受；人间只能承接法界福报的一小部分（冰山法则）。",
+      "福报有价、转化有损；别把人间所得当\"全部\"。",
+      "别称：法界向人间释放。"
+     ]
+    },
+    {
+     "term": "阳转阴",
+     "points": [
+      "人间的行为与功德向法界回填，也叫\"色转空\"。",
+      "靠积累，从纤毫到无量；功德与福报是回填的\"底账\"。",
+      "反馈很慢，人容易躺平；要接受\"先平后陡\"的指数型积累。",
+      "别称：色转空、人间向法界回填。"
+     ]
+    },
+    {
+     "term": "冰山法则",
+     "points": [
+      "法界向人间转化，只有很少一部分露在人间；像冰山只露一角。",
+      "每个界面的转化率不同；人间只能承接法界福报的一小部分。",
+      "不要拿人间所得反推法界全貌，也不要用\"没看到\"否定法界。",
+      "别称：冰山一角。"
+     ]
+    },
+    {
+     "term": "从纤毫变至无量",
+     "points": [
+      "从极小的一点，持续积累到极大；阳转阴的核心。",
+      "功德与善行既像线性攒钱，也像指数曲线：前期平、后期陡，关键是不中断。",
+      "不要因为短期没反馈就停，也不要指望一次做满。",
+      "别称：纤毫至无量。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "二、空 · 色 · 有 · 无",
+   "items": [
+    {
+     "term": "空",
+     "points": [
+      "无属性、不可描述的状态；不是「什么都没有」。",
+      "佛界及以上的纯空；高维为空、规则递减。",
+      "空不是虚无；别用「空」否定现实。",
+      "别称：空性。"
+     ]
+    },
+    {
+     "term": "色",
+     "points": [
+      "可感知、可描述的存在与现象；与「空」相对。",
+      "色是法界能量在人间/低维的显化。",
+      "色不是永恒；别执色。",
+      "别称：色相。"
+     ]
+    },
+    {
+     "term": "有",
+     "points": [
+      "已显化、可被感知的存在。",
+      "「有」背后有法界能量与因缘，不是凭空而来。",
+      "别把「有」当永久。",
+      "别称：显化。"
+     ]
+    },
+    {
+     "term": "无",
+     "points": [
+      "未显化、不可感知的状态。",
+      "「无」不是「没有」，是尚未显化/无属性。",
+      "别把「无」当消极。",
+      "别称：未显化。"
+     ]
+    },
+    {
+     "term": "真假",
+     "points": [
+      "真＝符合法界/规则的相；假＝人间幻象、虚相。",
+      "人间看到的多是「假相」；法界看到的是「真相」。",
+      "别用「眼见」判断真假。",
+      "别称：真伪。"
+     ]
+    },
+    {
+     "term": "空色一体",
+     "points": [
+      "空与色不是两个东西，是同一个东西的两种表现；也叫\"一体两面\"。",
+      "法界能量（空）与人间显化（色）是一体两面；不是先有空再有色。",
+      "看问题要同时看两层；只执空或只执色都偏。",
+      "别称：一体两面。"
+     ]
+    },
+    {
+     "term": "空色有无",
+     "points": [
+      "空＝无属性、不可描述；色＝可感知、可描述；有＝显化存在；无＝未显化。",
+      "高维为空、低维为色；可探测的世界以感知定义存在——眼耳鼻舌身意能触及的是色、有，触及不到的是空、无。",
+      "空不是\"什么都没有\"，色不是\"永恒不变\"。",
+      "别称：空色、有无。"
+     ]
+    },
+    {
+     "term": "同层两面",
+     "points": [
+      "在同一空间、同一位面内，一个事物同时具备两种不同属性。",
+      "如一个人既有刚强又有柔软；应用较少，更多见的是\"异层两面\"。",
+      "别把同层两面当成异层因果。",
+      "别称：同层双面。"
+     ]
+    },
+    {
+     "term": "异层两面",
+     "points": [
+      "一个事物由\"法界能量＋人间显化\"两层组成；法界为主、人间为映射。",
+      "魂与肉身、姻缘、财运、健康，都是法界因、人间果。",
+      "解决人间问题，要先看法界那一层；釜底抽薪。",
+      "别称：异层两面。"
+     ]
+    },
+    {
+     "term": "显化",
+     "points": [
+      "凡能被感知、被探知、被想到的存在与现象；分物质界与思维信号。",
+      "法界能量在三维世界呈现出的具体事物、事件和结果，就是人间显化。",
+      "显化不是无中生有，背后有法界能量与因缘。",
+      "别称：人间显化。"
+     ]
+    },
+    {
+     "term": "混沌",
+     "points": [
+      "没有显化、但确实存在的状态；分自然界的不可预测，与法界的无属性、不可描述。",
+      "不是\"什么都没有\"，也不是\"一团乱麻\"；是尚未显化的本源。",
+      "不要把混沌当虚无，也不要用人间概念硬套。",
+      "别称：混沌态。"
+     ]
+    },
+    {
+     "term": "半混沌与纯空",
+     "points": [
+      "半混沌：佛界到下位面的法界能量，能看见大小、颜色、凝实程度，但未来转成什么不确定。",
+      "纯空：佛界及以上、完全没有属性的状态；佛祖所说的\"空\"更接近纯空。",
+      "两者层级不同；别把半混沌当纯空。",
+      "别称：半混沌、全混沌、纯空。"
+     ]
+    },
+    {
+     "term": "性质",
+     "points": [
+      "对某种现象的总结；在法界对应一团有属性、可积累的能量。",
+      "性质讲\"它在转换中表现出的规律\"，不是\"它由什么组成\"。",
+      "看性质，才能判断处在哪个阶段、会往哪走。",
+      "别称：性。"
+     ]
+    },
+    {
+     "term": "规则递减",
+     "points": [
+      "维度越高，约束你的规则越少，越呈现「空、无」；维度越低，规则越多，越呈现「色、有」。",
+      "高维不是没有规则，是规则更少、更上位。",
+      "别拿人间规则硬套高维。",
+      "别称：高维为空。"
+     ]
+    },
+    {
+     "term": "可探测的世界",
+     "points": [
+      "以感知定义存在：眼耳鼻舌身意能触及的是色、有；触及不到的是空、无。",
+      "可探测不等于全部；不可探测不等于不存在。",
+      "别用「我没看到」否定法界。",
+      "别称：感知界。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "三、功德 · 法界",
+   "items": [
+    {
+     "term": "法界能量",
+     "points": [
+      "万物真正的来源；有大小、有颜色、有属性，也具备混沌状态。",
+      "魂、贪嗔痴慢疑、功德、福报、气运，都属于法界能量；人间一切显化背后都要消耗它。",
+      "法界能量不是玄学口号；转化有损耗、有因缘。",
+      "别称：法界能量团。"
+     ]
+    },
+    {
+     "term": "正向改变量",
+     "points": [
+      "你的行为或思想，让对方发生的正向改变有多大；这是功德的本质。",
+      "功德不是\"做了多少事\"，而是\"对方真的变好多少\"；发心不同，转化率不同。",
+      "别用\"我付出了\"自我感动；看实际改变。",
+      "别称：功德计量。"
+     ]
+    },
+    {
+     "term": "有量功德与无量功德",
+     "points": [
+      "有量功德：可计数的布施与帮助；无量功德：法布施、思想传播，可跨世、跨位面。",
+      "救一个人只是改变他这一生；把道理传出去，可能影响无数人、无数世。",
+      "不要只做有量的事，也要做无量的事；但先从能做的开始。",
+      "别称：有量、无量。"
+     ]
+    },
+    {
+     "term": "法布施",
+     "points": [
+      "把道理、思想、方法传给别人，让对方发生正向改变；功德无量。",
+      "法布施不是\"讲知识\"，是\"让对方真的改变\"；改变一个人的思想，会连带改变他对待众生的方式。",
+      "法布施见效很慢，可能几十年、几百年才显；今生能产生的很少，但方向是对的。",
+      "别称：传法。"
+     ]
+    },
+    {
+     "term": "开创之功与二创",
+     "points": [
+      "开创之功：第一次把某种思想、技术带到世间；二创：在原有基础上做生活化应用与传播。",
+      "开创难在从 0 到 1，二创难在让更多人用得上；两者都有功德。",
+      "不要轻看二创，也不要把二创当开创。",
+      "别称：开创、二创。"
+     ]
+    },
+    {
+     "term": "红尘道场",
+     "points": [
+      "在天界、佛界早已讲透，在人间界及以下位面第一次系统传下的法。",
+      "红尘道场不是\"在人间修行\"这么简单，是把高维的法在人间落地。",
+      "能遇到红尘道场是机缘；别用\"我都懂\"错过。",
+      "别称：红尘传法。"
+     ]
+    },
+    {
+     "term": "众生善缘",
+     "points": [
+      "累劫中对众生行善结下的缘；可以直接转化为法界能量。",
+      "善缘是命运好坏的根基；婚姻、财运、贵人，都是善缘的显化。",
+      "别只求贵人，先结善缘；善缘可以积累、可以转化。",
+      "别称：善缘。"
+     ]
+    },
+    {
+     "term": "众生恒定向下",
+     "points": [
+      "只花销、不积累，众生整体向下走；六道像一台向下运转的机器。",
+      "修行与行善是向上的逆流；不修就会随惯性下坠。",
+      "别把\"顺其自然\"当躺平；自然的方向是向下。",
+      "别称：恒定向下。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "四、轮回 · 力量",
+   "items": [
+    {
+     "term": "力量本源",
+     "points": [
+      "你力量的来源与底层凭依；它决定你最终会被什么约束。",
+      "你信什么，就会被什么约束；力量越大，越要看本源正不正。",
+      "不要只追求力量大，先看力量从哪来。",
+      "别称：力量来源。"
+     ]
+    },
+    {
+     "term": "大号",
+     "points": [
+      "更高层的自我；可以给出灵感与加持。",
+      "大号的积累、功德与亏欠，会投影到今生的我；主魂与分魂的走向也受其影响。",
+      "不要把\"大号\"当逃避现实的借口；今生仍要自己走。",
+      "别称：高我、大号。"
+     ]
+    },
+    {
+     "term": "主魂与分魂",
+     "points": [
+      "无色界天的主魂决定诸分身（分魂）的轮回走向；富贵与走向取决于主魂的思维。",
+      "一个人可能有多个分魂，落到不同界面；分魂会遇到不同境界，也会与自己同频。",
+      "具体状态要查；不要用\"分魂\"解释一切不顺。",
+      "别称：主魂、分魂。"
+     ]
+    },
+    {
+     "term": "轮回",
+     "points": [
+      "灵魂在不同世循环、生生世世；六道像一台向下运转的机器。",
+      "轮回不是宿命论；今生关系与习气常与前世剧本相似，但怎么走仍看今生。",
+      "众生恒定向下；修行与行善是向上的逆流。",
+      "别称：六道轮回。"
+     ]
+    },
+    {
+     "term": "轮回绑定",
+     "points": [
+      "多世结下的深度缘分，今生会以家人或伴侣的身份再次相遇。",
+      "轮回绑定不是\"命中注定必须在一起\"；是深度缘分的再遇，怎么走仍看今生。",
+      "别把绑定当借口；善缘要珍惜，孽缘要化解。",
+      "别称：深度缘分。"
+     ]
+    },
+    {
+     "term": "善缘值",
+     "points": [
+      "体系里衡量缘分的分值；都是善缘，但包容度和稳固度不同。",
+      "善缘值高，关系更稳、更能包容；值低，容易散。",
+      "别只看\"有没有缘\"，要看\"缘有多深\"。",
+      "别称：善缘分值。"
+     ]
+    },
+    {
+     "term": "背包理论",
+     "points": [
+      "投胎能带多少福报，取决于你攒了多少、人间能承受多少、上面允许你带多少。",
+      "不是「攒多少带多少」；三个上限共同决定。",
+      "别只算「我攒了多少」，也要看「能带走多少」。",
+      "别称：背包。"
+     ]
+    },
+    {
+     "term": "天赋、优势、普通",
+     "points": [
+      "天赋是先天设置、碾压式；优势可多世积累；普通是某个方向积累不够。",
+      "天赋不等于成就；优势可以补；普通也能靠积累。",
+      "别用「我没天赋」当借口，也别用「我有天赋」躺平。",
+      "别称：天赋/优势/普通。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "五、修行 · 境界",
+   "items": [
+    {
+     "term": "满到极处便是无",
+     "points": [
+      "一种性质，不是存在方式；内在已满，外在显无；与\"物极必反\"不同。",
+      "修到极致，不是\"什么都没有\"，而是不再需要外在显现；像修光修到没有颜色。",
+      "别把\"无\"当消极；它是圆满后的状态。",
+      "别称：满极显无。"
+     ]
+    },
+    {
+     "term": "自相似法则",
+     "points": [
+      "再高深的天地道理，在人间都能找到同构的对应物。",
+      "用人间的小事理解法界的大道理；如\"中午的太阳\"对应修行的某个阶段。",
+      "自相似不是\"完全一样\"；是同构、可类比。",
+      "别称：同构法则。"
+     ]
+    },
+    {
+     "term": "看山三境",
+     "points": [
+      "看山是山、看山不是山、看山还是山；对应原始、升华、圆满三态。",
+      "第一境是执相，第二境是破相，第三境是回到现实而不执。",
+      "别停在第二境\"看山不是山\"就以为究竟。",
+      "别称：三境。"
+     ]
+    },
+    {
+     "term": "化凡与向下修",
+     "points": [
+      "修到最高处不能再上，需回到人间体验众生、把道理落地；叫化凡、向下修。",
+      "向上修是斩三尸、清静无为；向下修是入红尘、度众生。",
+      "不要只追求往上飞；不会落地，修不圆。",
+      "别称：化凡、向下修。"
+     ]
+    },
+    {
+     "term": "斩三尸",
+     "points": [
+      "修行中要斩掉的三类执念；斩三尸后进入清静无为。",
+      "三尸是道教术语，老师引申为不断清理沾染的业力。",
+      "别把斩三尸当一次仪式；是持续清理。",
+      "别称：三尸。"
+     ]
+    },
+    {
+     "term": "九种智慧",
+     "points": [
+      "创新智、通透智、心性、博学、解纷、远见、学习、活用、融合智。",
+      "九种不是九个技巧，是九种看世界/做事的维度；通透智先看清世界，融合智把死局做活。",
+      "别只学「术」，要修「智」。",
+      "别称：九智。"
+     ]
+    },
+    {
+     "term": "修光",
+     "points": [
+      "修行中修出的光：功德光、心静光、灵气之光、七彩玲珑光、道法自然白光等。",
+      "光反映能量/心性状态；修到极致，光反而没有颜色（满极显无）。",
+      "别执着光的颜色/大小；光不是成绩单。",
+      "别称：光修。"
+     ]
+    },
+    {
+     "term": "圆满的结论性智慧",
+     "points": [
+      "只有最终结论、没有中间过程；听着对，无法执行。",
+      "像「你要放下」——结论没错，但不知道怎么放。",
+      "警惕「听起来很对」的话；看有没有可操作的中间步骤。",
+      "别称：结论性智慧。"
+     ]
+    },
+    {
+     "term": "大音希声 / 大象无形",
+     "points": [
+      "《道德经》的反转句；最高级的表现反而看不见。",
+      "真正厉害的人/法，不一定热闹；别用声势判断高低。",
+      "不要追求被看见；看不见的，可能更根本。",
+      "别称：大音希声、大象无形。"
+     ]
+    },
+    {
+     "term": "治未病",
+     "points": [
+      "在病发生之前就解决，所以没有「治好绝症」的名声；对应「善战者无赫赫战功」。",
+      "真正的本事，常常看不见；别用「救火」衡量价值。",
+      "修行/做事要提前布局，不要等出事再补救。",
+      "别称：治未病。"
+     ]
+    },
+    {
+     "term": "无为而无不为",
+     "points": [
+      "看似什么都没管，大家却按同一原则各自运转。",
+      "不是「什么都不做」，是「不妄为」；把规则定好，让系统自己跑。",
+      "别把无为当躺平。",
+      "别称：无为。"
+     ]
+    },
+    {
+     "term": "物极必反",
+     "points": [
+      "到极点就真的反转；与「满到极处便是无」不同。",
+      "物极必反是「存在方式」的反转；满极显无是「性质」的圆满。",
+      "别把两者混为一谈。",
+      "别称：物极必反。"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "六、规则 · 污染",
+   "items": [
+    {
+     "term": "污染法则三型",
+     "points": [
+      "发心污染：同一件事，发心不同，功德转化率不同。",
+      "属性污染：带着「我要什么」做功德，功德被打上标签，只能转成对应方向。",
+      "轮回钩：你相信轮回内任何法则真实，就被它钩住，出不了轮回。",
+      "别称：污染三型。"
+     ]
+    },
+    {
+     "term": "以法界定胜论",
+     "points": [
+      "不以人间得失论成败，而以回去后能量属性、业力增减论成败。",
+      "人间输赢是暂时的；法界的账才是真的。",
+      "别用\"我赢了\"自我麻醉；看能量与业力。",
+      "别称：法界定胜。"
+     ]
+    },
+    {
+     "term": "系统漏洞（神通）",
+     "points": [
+      "神通不是本事本身，而是借高维能量在本层使用，像游戏的漏洞。",
+      "漏洞可以用，但不是究竟；别把神通当修行目标。",
+      "用神通要承担因果；不要炫耀。",
+      "别称：神通、漏洞。"
+     ]
+    },
+    {
+     "term": "天巫",
+     "points": [
+      "老师所属的体系；特点是清静、不善言辞。",
+      "天巫不是某一位神，是一套体系与传承；与师门教主体系相关但不等同。",
+      "别把\"天巫领导\"与\"师门教主\"混为一谈。",
+      "别称：天巫体系。"
+     ]
+    }
+   ]
+  }
+ ]
+};
+const state={cat:DATA.cats[0].name,q:''};
+const chips=document.getElementById('chips'), grid=document.getElementById('grid'), empty=document.getElementById('empty'), q=document.getElementById('q');
+const allCats=['全部',...DATA.cats.map(c=>c.name)];
+const shortCat=n=>n.replace(/^[一二三四五六七八九十]+、/,'').replace(/（.*?）/,'');
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+const CAT_ICON={'全部':'📚','阴阳':'☯️','空 · 色 · 有 · 无':'🌫️','功德 · 法界':'✨','轮回 · 力量':'🔄','修行 · 境界':'🧭','规则 · 污染':'⚖️'};
+const LABELS=['一句话','怎么理解','注意 / 边界','别称'];
+const ICONS=['✦','◇','!','#'];
+function renderChips(){chips.innerHTML=allCats.map(c=>{const n=c==='全部'?DATA.cats.reduce((a,x)=>a+x.items.length,0):(DATA.cats.find(x=>x.name===c)?.items.length||0);return `<button class="chip ${state.cat===c?'active':''}" data-c="${esc(c)}" aria-pressed="${state.cat===c}">${CAT_ICON[shortCat(c)]||''} ${esc(shortCat(c))} <span class="n">${n}</span></button>`;}).join('');chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{state.cat=b.dataset.c;renderChips();render();});}
+function hit(it){return (it.term+' '+it.points.join(' ')).toLowerCase().includes(state.q.toLowerCase());}
+function render(){const out=[];DATA.cats.forEach((c,ci)=>{if(state.cat!=='全部'&&state.cat!==c.name)return;c.items.filter(hit).forEach(it=>{const detail=it.points.map((p,i)=>{const label=LABELS[i]||('要点 '+(i+1));let body=esc(p);if(i===3&&p.startsWith('别称：')){const al=p.replace(/^别称：/,'').replace(/。$/,'').split(/[、，,]/).filter(Boolean);body=al.map(a=>`<span class="alias">${esc(a)}</span>`).join('');}return `<div class="pt"><span class="ico">${ICONS[i]||'·'}</span><div><div class="plabel">${label}</div><p>${body}</p></div></div>`;}).join('');out.push(`<article class="card c${ci}" tabindex="0" role="button" aria-expanded="false"><div class="cat">${CAT_ICON[shortCat(c.name)]||''} ${esc(shortCat(c.name))}</div><h3>${esc(it.term)}</h3><p class="summary">${esc(it.points[0]||'')}</p><div class="detail">${detail}</div><div class="hint">展开 · ①–④</div></article>`);});});grid.innerHTML=out.join('');empty.hidden=out.length>0;grid.querySelectorAll('.card').forEach(c=>{const t=()=>{const o=c.classList.toggle('open');c.setAttribute('aria-expanded',o?'true':'false');};c.onclick=t;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}};});}
+q.addEventListener('input',()=>{state.q=q.value.trim();state.cat=state.q?'全部':DATA.cats[0].name;renderChips();render();});
+renderChips();render();
+const gate=document.getElementById('gate'),app=document.getElementById('app'),code=document.getElementById('code'),err=document.getElementById('err');
+function unlock(){gate.hidden=true;app.hidden=false;try{sessionStorage.setItem('deepUnlocked','1')}catch(e){}}
+try{if(sessionStorage.getItem('deepUnlocked')==='1')unlock();}catch(e){}
+function tryEnter(){if(code.value.trim()==='guihai2026'){unlock();}else{err.textContent='访问码不对，请向管理员确认。';}}
+document.getElementById('enter').onclick=tryEnter;
+code.addEventListener('keydown',e=>{if(e.key==='Enter')tryEnter();});
+</script>
+</body>
+</html>
