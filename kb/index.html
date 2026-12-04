@@ -274,6 +274,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;text-align:center;co
 footer .cta{display:inline-block;margin-top:8px;border:0;border-radius:999px;
   background:var(--teal);color:#fff;padding:11px 26px;font-size:15px;cursor:pointer}
 footer .cta:hover{background:var(--teal-d)}
+.ask-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ask-link{display:inline-block;border-radius:999px;background:var(--teal);color:#fff;padding:11px 24px;font-size:15px;text-decoration:none}
+.ask-link.alt{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.ask-link:hover{opacity:.88}
 @media(min-width:720px){
   .sheet{align-items:center;padding:24px}
   .sheet-box{border-radius:22px}
@@ -484,7 +488,7 @@ catch(e){document.documentElement.setAttribute('data-theme','light');}})();
   <div class="empty" id="empty" hidden>
     <b>没有搜到相关内容</b>
     换个词试试，比如“清宅”“阴债”“灵能”；<br>也可以按<span class="pfw-tag">破万法</span>三句重新想一遍：这是什么、为什么会这样、该怎么办，再搜一次；<br>或者直接问助理，最快。
-    <br><button id="askBtn">直接问助理</button>
+    <div class="ask-row"><a class="ask-link" href="https://wa.me/4407706981476" target="_blank" rel="noopener">WhatsApp 问助理</a><a class="ask-link alt" href="https://t.me/zyxk888" target="_blank" rel="noopener">Telegram 问助理</a></div>
   </div>
 </main>
 
@@ -524,7 +528,7 @@ catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 
 <footer>
   <div class="wrap">
-    <button class="cta" id="askBtn2">没找到？直接问助理</button>
+    <div style="font-size:15px">没找到？直接问助理</div><div class="ask-row"><a class="ask-link" href="https://wa.me/4407706981476" target="_blank" rel="noopener">WhatsApp 问助理</a><a class="ask-link alt" href="https://t.me/zyxk888" target="_blank" rel="noopener">Telegram 问助理</a></div>
     <div style="margin-top:14px;font-size:12px">歸海 · 知識庫 · 歸海錄風格精修版 · v4 · 对标重做</div>
   </div>
 </footer>
@@ -813,8 +817,6 @@ document.addEventListener("click",e=>{ if(e.target!==$("q")&&!pal.contains(e.tar
 window.addEventListener("scroll",()=>{ if(pal.hidden) return; const r=$("q").getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight){ palHide(); return; } palPlace(); },true); window.addEventListener("resize",palHide);
 document.addEventListener("keydown",e=>{ if(e.key==="/"&&document.activeElement!==$("q")&&$("sheet").hidden){ e.preventDefault(); $("q").focus(); } });
 
-$("askBtn").onclick=()=>toast("请直接联系官方助理");
-$("askBtn2").onclick=()=>toast("请直接联系官方助理");
 
 const PWF_COLS = ['✅ 正确有用','📘 正确无用','⚠️ 错误有用','🚫 错误无用'];
 const PWF_STAGES = ['🌱 修人 · 人间技能','🧘 修心 · 内在修炼','🔮 修天机 · 法则洞察','☯️ 修天道 · 道法合一'];
